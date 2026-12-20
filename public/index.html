@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171122">
+    <title>Museum of Dreams</title>
+  </head>
+  <body>
+    <main>
+      <h1>Museum of Dreams</h1>
+      <p>Your journey through dream symbolism begins here.</p>
+      <p id="server-message" role="status" aria-live="polite">Connecting to server...</p>
+    </main>
+    <script>
+      const serverMessage = document.querySelector('#server-message');
+
+      fetch('/api/hello')
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error('The server returned an error.');
+          }
+
+          return response.json();
+        })
+        .then((data) => {
+          serverMessage.textContent = data.message;
+        })
+        .catch(() => {
+          serverMessage.textContent = 'Unable to load the server response.';
+        });
+    </script>
+  </body>
+</html>

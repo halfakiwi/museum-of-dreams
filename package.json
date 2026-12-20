@@ -1,0 +1,16 @@
+{
+  "name": "museum-of-dreams",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A bilingual digital museum exploring dream symbolism through art.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
