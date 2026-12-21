@@ -23,6 +23,7 @@
         </a>
         <nav class="main-navigation" aria-label="Main navigation">
           <a href="#collection">The Collection</a>
+          <a id="favorites-link" href="#favorites" aria-label="Favorites, 0 saved exhibits">Favorites <span id="favorite-count-nav">0</span></a>
           <a href="#lookup">Interpret a Symbol</a>
         </nav>
       </div>
@@ -106,6 +107,16 @@
             <span class="exhibit-caption"><span><span class="exhibit-title">The Staircase</span><span class="exhibit-translation">La Escalera</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
           </button>
         </div>
+      </section>
+
+      <section class="favorites-section" id="favorites" aria-labelledby="favorites-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> The keepsakes <span class="heading-count"><span id="favorite-count">0</span> saved</span></p>
+          <h2 id="favorites-title">Your Dream Collection</h2>
+          <p class="section-subtitle">Keep the dreams that speak to you.</p>
+        </div>
+        <p class="favorites-empty" id="favorites-empty">Your collection awaits its first dream.</p>
+        <div class="exhibit-grid favorite-grid" id="favorites-grid" hidden></div>
       </section>
 
       <section class="lookup-section" id="lookup" aria-labelledby="lookup-title">
