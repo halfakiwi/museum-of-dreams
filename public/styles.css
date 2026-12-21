@@ -11,6 +11,7 @@
   --daydream-text: #73516f;
   --daydream-gold: #e9b86b;
   --gold: #e9b86b;
+  --gold-text: #e9b86b;
   --page: var(--midnight-background);
   --surface: var(--midnight-card);
   --accent: var(--midnight-accent);
@@ -18,6 +19,36 @@
   --secondary: var(--midnight-secondary);
   --line: rgb(226 208 255 / 16%);
   --muted-line: rgb(226 208 255 / 9%);
+  --hero-background: linear-gradient(118deg, #171122 5%, #29213d 58%, #171122 100%);
+  --hero-glow: rgb(169 143 193 / 21%);
+  --hero-shade: linear-gradient(90deg, rgb(15 11 26 / 92%) 0%, rgb(18 13 30 / 75%) 37%, rgb(23 17 34 / 20%) 78%), linear-gradient(0deg, #171122 0%, transparent 28%, rgb(13 10 22 / 20%) 100%);
+  --hero-title: #f0e5ff;
+  --hero-copy: #d3c5df;
+  --hero-coordinate: #f1e8fa;
+  --hero-coordinate-secondary: #c4b5d9;
+  --hero-arch: rgb(233 184 107 / 36%);
+  --hero-arch-glow: rgb(233 184 107 / 4%);
+  --link-surface: rgb(23 17 34 / 22%);
+  --link-text: #f1e8fa;
+  --button-surface: #69508d;
+  --button-text: #fff;
+  --button-hover: #8067a5;
+  --field-surface: rgb(23 17 34 / 34%);
+  --favorite-surface: rgb(23 17 34 / 82%);
+  --favorite-hover-surface: #211a32;
+  --artwork-overlay: linear-gradient(180deg, rgb(13 10 22 / 12%), transparent 42%, rgb(13 10 22 / 26%));
+  --artwork-filter: none;
+  --artwork-number-bg: rgb(23 17 34 / 72%);
+  --artwork-number-text: #f0d7a4;
+  --journal-background: radial-gradient(ellipse at 8% 12%, rgb(105 80 141 / 12%), transparent 34%), linear-gradient(180deg, rgb(43 34 60 / 26%), transparent 55%);
+  --journal-paper: linear-gradient(90deg, transparent 0 28px, rgb(233 184 107 / 14%) 29px, transparent 30px), linear-gradient(145deg, rgb(105 80 141 / 14%), var(--surface) 44%);
+  --journal-rule: rgb(233 184 107 / 14%);
+  --lookup-background: linear-gradient(115deg, rgb(105 80 141 / 16%), transparent 55%);
+  --dialog-shadow: 0 24px 90px rgb(0 0 0 / 45%);
+  --dialog-backdrop: rgb(8 6 14 / 82%);
+  --dialog-glow: rgb(105 80 141 / 22%);
+  --error-color: #f2a9ae;
+  --focus-ring: #e9b86b;
   --serif: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
   --sans: "DM Sans", "Avenir Next", sans-serif;
 }
@@ -28,10 +59,41 @@
   --surface: var(--daydream-card);
   --accent: var(--daydream-accent);
   --text: var(--daydream-text);
-  --secondary: #806d82;
+  --secondary: #745d76;
   --gold: var(--daydream-gold);
+  --gold-text: #73516f;
   --line: rgb(115 81 111 / 20%);
   --muted-line: rgb(115 81 111 / 11%);
+  --hero-background: linear-gradient(118deg, #40314e 4%, #756381 62%, #463751 100%);
+  --hero-glow: rgb(238 220 234 / 34%);
+  --hero-shade: linear-gradient(90deg, rgb(40 29 49 / 80%) 0%, rgb(54 39 63 / 58%) 42%, rgb(56 41 63 / 14%) 82%), linear-gradient(0deg, #493951 0%, transparent 32%, rgb(41 29 50 / 12%) 100%);
+  --hero-title: #fff8f1;
+  --hero-copy: #f6eaf2;
+  --hero-coordinate: #fff8f1;
+  --hero-coordinate-secondary: #eee0eb;
+  --hero-arch: rgb(255 235 198 / 58%);
+  --hero-arch-glow: rgb(255 235 198 / 11%);
+  --link-surface: rgb(250 243 232 / 22%);
+  --link-text: #fffaf4;
+  --button-surface: #73516f;
+  --button-text: #fff;
+  --button-hover: #684866;
+  --field-surface: rgb(250 243 232 / 72%);
+  --favorite-surface: rgb(250 243 232 / 92%);
+  --favorite-hover-surface: #f1e4ee;
+  --artwork-overlay: linear-gradient(180deg, rgb(250 243 232 / 5%), transparent 46%, rgb(69 48 73 / 20%));
+  --artwork-filter: brightness(1.12) saturate(0.82);
+  --artwork-number-bg: rgb(250 243 232 / 88%);
+  --artwork-number-text: #73516f;
+  --journal-background: radial-gradient(ellipse at 8% 12%, rgb(150 114 156 / 12%), transparent 36%), linear-gradient(180deg, rgb(238 227 239 / 55%), transparent 58%);
+  --journal-paper: linear-gradient(90deg, transparent 0 28px, rgb(150 114 156 / 15%) 29px, transparent 30px), linear-gradient(145deg, rgb(238 227 239 / 78%), var(--surface) 48%);
+  --journal-rule: rgb(150 114 156 / 18%);
+  --lookup-background: linear-gradient(115deg, rgb(150 114 156 / 13%), transparent 58%);
+  --dialog-shadow: 0 24px 90px rgb(68 43 70 / 18%);
+  --dialog-backdrop: rgb(44 31 48 / 52%);
+  --dialog-glow: rgb(150 114 156 / 20%);
+  --error-color: #9c3e55;
+  --focus-ring: #73516f;
 }
 
 * {
@@ -51,7 +113,12 @@ body {
   font-family: var(--sans);
   font-size: 15px;
   line-height: 1.65;
-  transition: background-color 240ms ease, color 240ms ease;
+  opacity: 1;
+  transition: background-color 800ms ease, color 800ms ease, opacity 250ms ease;
+}
+
+body.language-fading {
+  opacity: 0;
 }
 
 button,
@@ -134,6 +201,108 @@ a {
   gap: 2.25rem;
 }
 
+.navigation-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 0.25rem 0.65rem;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 10px;
+  transition: background-color 800ms ease, color 800ms ease, border-color 800ms ease, box-shadow 800ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--gold-text);
+  box-shadow: 0 0 18px rgb(233 184 107 / 12%);
+}
+
+.theme-toggle-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--gold-text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.theme-sun,
+.theme-sun-rays,
+.theme-moon {
+  transform-origin: center;
+  transition: opacity 800ms ease, transform 800ms ease, fill 800ms ease, stroke 800ms ease;
+}
+
+.theme-sun {
+  fill: var(--gold);
+  opacity: 1;
+}
+
+.theme-moon {
+  fill: none;
+  opacity: 0;
+  transform: rotate(-35deg) scale(0.65);
+}
+
+:root[data-theme="light"] .theme-sun,
+:root[data-theme="light"] .theme-sun-rays {
+  opacity: 0;
+  transform: rotate(65deg) scale(0.65);
+}
+
+:root[data-theme="light"] .theme-moon {
+  fill: var(--gold);
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.language-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+  transition: background-color 800ms ease, border-color 800ms ease, box-shadow 800ms ease;
+}
+
+.language-switch button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  color: var(--secondary);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+  transition: background-color 800ms ease, color 800ms ease;
+}
+
+.language-switch button[aria-pressed="true"] {
+  background: var(--button-surface);
+  color: var(--button-text);
+}
+
+.theme-toggle:focus-visible,
+.language-switch button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 .main-navigation a,
 .back-to-top {
   color: var(--secondary);
@@ -144,12 +313,12 @@ a {
 
 .main-navigation a:hover,
 .back-to-top:hover {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .main-navigation #favorite-count-nav {
   margin-left: 0.15rem;
-  color: var(--gold);
+  color: var(--gold-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -160,7 +329,7 @@ a {
   overflow: hidden;
   align-items: center;
   isolation: isolate;
-  background: #100d1c;
+  background: var(--hero-background);
 }
 
 .hero-image,
@@ -173,11 +342,11 @@ a {
 .hero-image {
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 73% 46%, rgb(169 143 193 / 21%), transparent 34%),
+    radial-gradient(ellipse at 73% 46%, var(--hero-glow), transparent 34%),
     radial-gradient(circle at 74% 30%, #f2d89e 0 1px, transparent 2px),
     radial-gradient(circle at 91% 61%, #f2d89e 0 1px, transparent 2px),
     radial-gradient(circle at 63% 74%, #c4b5d9 0 1px, transparent 2px),
-    linear-gradient(118deg, #171122 5%, #29213d 58%, #171122 100%);
+    var(--hero-background);
 }
 
 .hero-image::before {
@@ -186,11 +355,11 @@ a {
   right: 7%;
   width: min(45vw, 560px);
   height: 128%;
-  border: 1px solid rgb(233 184 107 / 36%);
+  border: 1px solid var(--hero-arch);
   border-bottom: 0;
   border-radius: 50% 50% 0 0;
   background: radial-gradient(ellipse at 50% 43%, rgb(105 80 141 / 23%), transparent 67%);
-  box-shadow: 0 0 0 17px rgb(233 184 107 / 4%), inset 0 0 0 18px rgb(233 184 107 / 4%);
+  box-shadow: 0 0 0 17px var(--hero-arch-glow), inset 0 0 0 18px var(--hero-arch-glow);
   content: "";
 }
 
@@ -209,9 +378,7 @@ a {
 
 .hero-shade {
   z-index: -1;
-  background:
-    linear-gradient(90deg, rgb(15 11 26 / 92%) 0%, rgb(18 13 30 / 75%) 37%, rgb(23 17 34 / 20%) 78%),
-    linear-gradient(0deg, #171122 0%, transparent 28%, rgb(13 10 22 / 20%) 100%);
+  background: var(--hero-shade);
 }
 
 .hero-content {
@@ -225,7 +392,7 @@ a {
   align-items: center;
   gap: 0.7rem;
   margin: 0 0 1.15rem;
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1.6px;
@@ -252,14 +419,14 @@ a {
 
 .hero h1 {
   max-width: 720px;
-  color: #f0e5ff;
+  color: var(--hero-title);
   font-size: 76px;
   line-height: 0.9;
 }
 
 .hero-subtitle {
   margin: 1.35rem 0 2rem;
-  color: #d3c5df;
+  color: var(--hero-copy);
   font-family: var(--serif);
   font-size: 24px;
   font-style: italic;
@@ -272,8 +439,8 @@ a {
   align-items: center;
   gap: 2rem;
   border: 1px solid var(--gold);
-  background: rgb(23 17 34 / 22%);
-  color: #f1e8fa;
+  background: var(--link-surface);
+  color: var(--link-text);
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
@@ -303,7 +470,7 @@ a {
   bottom: 2rem;
   display: grid;
   gap: 0.25rem;
-  color: #f1e8fa;
+  color: var(--hero-coordinate);
   font-family: var(--serif);
   font-size: 18px;
   text-decoration: none;
@@ -318,7 +485,7 @@ a {
 }
 
 .coordinate-caption {
-  color: #c4b5d9;
+  color: var(--hero-coordinate-secondary);
   font-family: var(--sans);
   font-size: 9px;
   letter-spacing: 1.4px;
@@ -327,7 +494,7 @@ a {
 
 .hero-star {
   position: absolute;
-  color: #f4d28d;
+  color: var(--gold);
   pointer-events: none;
 }
 
@@ -372,9 +539,7 @@ a {
   width: 100%;
   padding: 82px max(32px, calc((100% - 1280px) / 2)) 96px;
   border-top: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse at 8% 12%, rgb(105 80 141 / 12%), transparent 34%),
-    linear-gradient(180deg, rgb(43 34 60 / 26%), transparent 55%);
+  background: var(--journal-background);
   scroll-margin-top: 1rem;
 }
 
@@ -396,9 +561,7 @@ a {
   display: grid;
   padding: clamp(22px, 3vw, 36px);
   border: 1px solid var(--line);
-  background:
-    linear-gradient(90deg, transparent 0 28px, rgb(233 184 107 / 14%) 29px, transparent 30px),
-    linear-gradient(145deg, rgb(105 80 141 / 14%), var(--surface) 44%);
+  background: var(--journal-paper);
 }
 
 .journal-form::after {
@@ -431,7 +594,7 @@ a {
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 0;
-  background: rgb(23 17 34 / 34%);
+  background: var(--field-surface);
   color: var(--text);
   font-size: 13px;
 }
@@ -444,7 +607,7 @@ a {
 
 .journal-form input:focus-visible,
 .journal-form textarea:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -462,11 +625,11 @@ a {
 }
 
 .journal-error {
-  color: #f2a9ae;
+  color: var(--error-color);
 }
 
 .journal-status {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .journal-form-actions {
@@ -483,8 +646,8 @@ a {
   padding: 0.65rem 1rem;
   border: 1px solid var(--gold);
   border-radius: 2px;
-  background: var(--accent);
-  color: #fff;
+  background: var(--button-surface);
+  color: var(--button-text);
   cursor: pointer;
   font-size: 11px;
   font-weight: 600;
@@ -493,7 +656,7 @@ a {
 
 .journal-save:hover,
 .journal-entry-edit:hover {
-  background: #8067a5;
+  background: var(--button-hover);
 }
 
 .journal-cancel,
@@ -505,14 +668,14 @@ a {
 
 .journal-cancel:hover,
 .journal-entry-delete:hover {
-  border-color: var(--gold) !important;
-  color: var(--gold) !important;
+  border-color: var(--gold-text) !important;
+  color: var(--gold-text) !important;
 }
 
 .journal-save:focus-visible,
 .journal-cancel:focus-visible,
 .journal-entry-actions button:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -556,7 +719,7 @@ a {
 }
 
 .journal-entry-count span:first-child {
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
@@ -599,7 +762,7 @@ a {
 .journal-entry-date {
   display: block;
   margin-top: 0.25rem;
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 10px;
 }
 
@@ -679,7 +842,7 @@ a {
 .main-navigation a:focus-visible,
 .back-to-top:focus-visible,
 .wordmark:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -707,7 +870,7 @@ a {
   place-items: center;
   border: 1px solid rgb(233 184 107 / 58%);
   border-radius: 2px;
-  background: rgb(23 17 34 / 82%);
+  background: var(--button-surface);
   color: var(--text);
   cursor: pointer;
   transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
@@ -715,7 +878,7 @@ a {
 
 .favorite-toggle:hover {
   border-color: var(--gold);
-  background: #211a32;
+  background: var(--button-hover);
   color: var(--gold);
 }
 
@@ -763,7 +926,7 @@ a {
 .artwork::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(13 10 22 / 12%), transparent 42%, rgb(13 10 22 / 26%));
+  background: var(--artwork-overlay);
   content: "";
   pointer-events: none;
 }
@@ -773,7 +936,8 @@ a {
   width: 100%;
   height: 100%;
   opacity: 0.84;
-  transition: opacity 240ms ease, transform 450ms ease;
+  filter: var(--artwork-filter);
+  transition: opacity 240ms ease, transform 450ms ease, filter 800ms ease;
 }
 
 .exhibit-card:hover .artwork-illustration {
@@ -791,8 +955,8 @@ a {
   height: 28px;
   place-items: center;
   border: 1px solid rgb(233 184 107 / 65%);
-  background: rgb(23 17 34 / 52%);
-  color: #f0d7a4;
+  background: var(--artwork-number-bg);
+  color: var(--artwork-number-text);
   font-family: var(--serif);
   font-size: 13px;
 }
@@ -828,7 +992,7 @@ a {
 
 .exhibit-arrow {
   flex: 0 0 auto;
-  color: var(--gold);
+  color: var(--gold-text);
   font-size: 18px;
   transition: transform 180ms ease;
 }
@@ -846,7 +1010,7 @@ a {
   gap: clamp(30px, 7vw, 100px);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(115deg, rgb(105 80 141 / 16%), transparent 55%);
+  background: var(--lookup-background);
   scroll-margin-top: 1rem;
 }
 
@@ -902,12 +1066,12 @@ a {
 
 .lookup-controls input:focus,
 .lookup-controls select:focus-visible {
-  box-shadow: inset 0 0 0 1px var(--gold);
+  box-shadow: inset 0 0 0 1px var(--focus-ring);
 }
 
 .lookup-controls select {
   appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold-text) 50%), linear-gradient(135deg, var(--gold-text) 50%, transparent 50%);
   background-position: calc(100% - 13px) 20px, calc(100% - 9px) 20px;
   background-repeat: no-repeat;
   background-size: 4px 4px, 4px 4px;
@@ -926,8 +1090,8 @@ a {
   align-items: center;
   gap: 1rem;
   border: 0;
-  background: var(--accent);
-  color: #fff;
+  background: var(--button-surface);
+  color: var(--button-text);
   cursor: pointer;
   font-size: 11px;
   font-weight: 600;
@@ -935,7 +1099,7 @@ a {
 }
 
 .lookup-submit:hover {
-  background: #8067a5;
+  background: var(--button-hover);
 }
 
 .lookup-submit:disabled {
@@ -945,13 +1109,13 @@ a {
 
 .lookup-submit:focus-visible,
 .dialog-close:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
 .lookup-error {
   margin: 0.75rem 0 0;
-  color: #f2a9ae;
+  color: var(--error-color);
   font-size: 12px;
 }
 
@@ -987,14 +1151,14 @@ a {
   border: 1px solid rgb(233 184 107 / 48%);
   border-radius: 2px;
   background:
-    radial-gradient(ellipse at 100% 0%, rgb(105 80 141 / 22%), transparent 42%),
+    radial-gradient(ellipse at 100% 0%, var(--dialog-glow), transparent 42%),
     var(--surface);
   color: var(--text);
-  box-shadow: 0 24px 90px rgb(0 0 0 / 45%);
+  box-shadow: var(--dialog-shadow);
 }
 
 .interpretation-dialog::backdrop {
-  background: rgb(8 6 14 / 82%);
+  background: var(--dialog-backdrop);
   backdrop-filter: blur(7px);
 }
 
@@ -1051,7 +1215,7 @@ a {
 
 .dialog-error {
   margin: 1rem 0 0;
-  color: #f2a9ae;
+  color: var(--error-color);
   font-size: 13px;
 }
 
@@ -1084,8 +1248,11 @@ a {
   }
 
   .header-inner {
+    flex-wrap: wrap;
+    justify-content: center;
     min-height: 68px;
     gap: 1rem;
+    padding-block: 0.55rem;
   }
 
   .wordmark {
@@ -1093,11 +1260,27 @@ a {
   }
 
   .main-navigation {
-    gap: 1rem;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem 0.9rem;
   }
 
   .main-navigation a {
     font-size: 10px;
+  }
+
+  .navigation-controls {
+    gap: 0.45rem;
+  }
+
+  .theme-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .hero {
@@ -1211,6 +1394,11 @@ a {
     font-size: 10px;
   }
 
+  .navigation-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
   .hero h1 {
     font-size: 56px;
   }
@@ -1305,4 +1493,101 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+body,
+.site-header,
+.wordmark,
+.main-navigation a,
+.theme-toggle,
+.language-switch,
+.language-switch button,
+.hero,
+.hero-image,
+.hero-image::before,
+.hero-shade,
+.hero h1,
+.hero-subtitle,
+.primary-link,
+.hero-coordinate,
+.hero-star,
+.favorites-section,
+.favorites-empty,
+.exhibit-card,
+.artwork,
+.artwork::after,
+.artwork-number,
+.exhibit-title,
+.favorite-toggle,
+.lookup-section,
+.lookup-controls,
+.lookup-controls input,
+.lookup-controls select,
+.lookup-submit,
+.journal-section,
+.journal-form,
+.journal-form input,
+.journal-form textarea,
+.journal-save,
+.journal-cancel,
+.journal-entry-actions button,
+.site-footer,
+.interpretation-dialog,
+.dialog-close {
+  transition-duration: 800ms;
+  transition-timing-function: ease;
+}
+
+body,
+.site-header,
+.wordmark,
+.main-navigation a,
+.theme-toggle,
+.language-switch,
+.language-switch button,
+.hero,
+.hero-image,
+.hero-image::before,
+.hero-shade,
+.hero h1,
+.hero-subtitle,
+.primary-link,
+.hero-coordinate,
+.hero-star,
+.favorites-section,
+.favorites-empty,
+.exhibit-card,
+.artwork,
+.artwork::after,
+.artwork-number,
+.exhibit-title,
+.favorite-toggle,
+.lookup-section,
+.lookup-controls,
+.lookup-controls input,
+.lookup-controls select,
+.lookup-submit,
+.journal-section,
+.journal-form,
+.journal-form input,
+.journal-form textarea,
+.journal-save,
+.journal-cancel,
+.journal-entry-actions button,
+.site-footer,
+.interpretation-dialog,
+.dialog-close {
+  transition-property: background, background-color, color, border-color, box-shadow;
+}
+
+body {
+  transition-property: background-color, color, opacity;
+  transition-duration: 800ms, 800ms, 250ms;
+  transition-timing-function: ease;
+}
+
+.exhibit-card {
+  transition-property: background-color, border-color, box-shadow, transform;
+  transition-duration: 800ms, 800ms, 800ms, 200ms;
+  transition-timing-function: ease;
 }

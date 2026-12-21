@@ -6,6 +6,20 @@
     <meta name="theme-color" content="#171122">
     <meta name="description" content="A quiet museum of dream symbols, imagination, and reflection.">
     <title>The Museum of Dreams</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('museum-of-dreams-theme');
+        const savedLanguage = localStorage.getItem('museum-of-dreams-language');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+          document.querySelector('meta[name="theme-color"]').content = savedTheme === 'light' ? '#faf3e8' : '#171122';
+        }
+        if (savedLanguage === 'en' || savedLanguage === 'es') {
+          document.documentElement.lang = savedLanguage;
+        }
+      } catch {
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,19 +27,33 @@
     <script src="/script.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#collection">Skip to the exhibits</a>
+    <a class="skip-link" href="#collection" data-i18n="skipLink">Skip to the exhibits</a>
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="wordmark" href="#home" aria-label="The Museum of Dreams home">
+        <a class="wordmark" href="#home" aria-label="The Museum of Dreams home" data-i18n-aria-label="brandHomeLabel">
           <span class="wordmark-star" aria-hidden="true">✦</span>
-          <span>The Museum <span class="wordmark-light">of Dreams</span></span>
+          <span data-i18n="brand">The Museum of Dreams</span>
         </a>
-        <nav class="main-navigation" aria-label="Main navigation">
-          <a href="#collection">The Collection</a>
-          <a id="favorites-link" href="#favorites" aria-label="Favorites, 0 saved exhibits">Favorites <span id="favorite-count-nav">0</span></a>
-          <a href="#journal" data-journal-copy="nav">Dream Journal</a>
-          <a href="#lookup">Interpret a Symbol</a>
+        <nav class="main-navigation" aria-label="Main navigation" data-i18n-aria-label="mainNavigationLabel">
+          <a href="#collection" data-i18n="navCollection">The Collection</a>
+          <a id="favorites-link" href="#favorites" aria-label="Favorites, 0 saved exhibits" data-i18n-aria-label="favoritesAriaLabel"><span data-i18n="navFavorites">Favorites</span> <span id="favorite-count-nav">0</span></a>
+          <a href="#journal" data-i18n="navJournal">Dream Journal</a>
+          <a href="#lookup" data-i18n="navLookup">Interpret a Symbol</a>
+          <div class="navigation-controls">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to Daydreams light theme" title="Switch to Daydreams light theme">
+              <svg class="theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle class="theme-sun" cx="12" cy="12" r="4"></circle>
+                <path class="theme-sun-rays" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                <path class="theme-moon" d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1z"></path>
+              </svg>
+              <span class="theme-toggle-label" id="theme-toggle-label" data-i18n="themeDark">Midnight Dreams</span>
+            </button>
+            <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria-label="languageSwitchLabel">
+              <button type="button" data-language="en" aria-pressed="true" aria-label="Switch to English" title="Switch to English" data-i18n-aria-label="switchEnglish" data-i18n-title="switchEnglish">EN</button>
+              <button type="button" data-language="es" aria-pressed="false" aria-label="Cambiar a español" title="Cambiar a español" data-i18n-aria-label="switchSpanish" data-i18n-title="switchSpanish">ES</button>
+            </div>
+          </div>
         </nav>
       </div>
     </header>
@@ -35,17 +63,17 @@
         <div class="hero-image" aria-hidden="true"></div>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content">
-          <p class="eyebrow hero-eyebrow"><span class="eyebrow-rule"></span> A museum between worlds</p>
-          <h1 id="hero-title">The Museum<br>of Dreams</h1>
-          <p class="hero-subtitle">Somewhere between sleep and reality.</p>
+          <p class="eyebrow hero-eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="heroEyebrow">A museum between worlds</span></p>
+          <h1 id="hero-title" data-i18n="heroTitle">The Museum of Dreams</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Somewhere between sleep and reality.</p>
           <a class="primary-link" href="#collection">
-            <span>Explore the Exhibits</span>
+            <span data-i18n="exploreExhibits">Explore the Exhibits</span>
             <span class="link-arrow" aria-hidden="true">↓</span>
           </a>
         </div>
-        <a class="hero-coordinate" href="#collection" aria-label="Explore all twelve exhibits">
+        <a class="hero-coordinate" href="#collection" aria-label="Explore all twelve exhibits" data-i18n-aria-label="exploreAllExhibits">
           <span>01 <i></i> 12</span>
-          <span class="coordinate-caption">The Dream Collection</span>
+          <span class="coordinate-caption" data-i18n="galleryTitle">The Dream Collection</span>
         </a>
         <span class="hero-star hero-star-one" aria-hidden="true">✦</span>
         <span class="hero-star hero-star-two" aria-hidden="true">·</span>
@@ -53,9 +81,9 @@
 
       <section class="collection-section" id="collection" aria-labelledby="collection-title">
         <div class="section-heading">
-          <p class="eyebrow"><span class="eyebrow-rule"></span> The gallery <span class="heading-count">12 exhibits</span></p>
-          <h2 id="collection-title">The Dream Collection</h2>
-          <p class="section-subtitle">Every dream holds a story.</p>
+          <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="galleryEyebrow">The gallery</span> <span class="heading-count" data-i18n="exhibitCount">12 exhibits</span></p>
+          <h2 id="collection-title" data-i18n="galleryTitle">The Dream Collection</h2>
+          <p class="section-subtitle" data-i18n="gallerySubtitle">Every dream holds a story.</p>
         </div>
 
         <div class="exhibit-grid">
@@ -112,50 +140,50 @@
 
       <section class="favorites-section" id="favorites" aria-labelledby="favorites-title">
         <div class="section-heading">
-          <p class="eyebrow"><span class="eyebrow-rule"></span> The keepsakes <span class="heading-count"><span id="favorite-count">0</span> saved</span></p>
-          <h2 id="favorites-title">Your Dream Collection</h2>
-          <p class="section-subtitle">Keep the dreams that speak to you.</p>
+          <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="favoritesEyebrow">The keepsakes</span> <span class="heading-count"><span id="favorite-count">0</span> <span id="favorite-count-label" data-i18n="favoritesSaved">saved</span></span></p>
+          <h2 id="favorites-title" data-i18n="favoritesTitle">Your Dream Collection</h2>
+          <p class="section-subtitle" data-i18n="favoritesSubtitle">Keep the dreams that speak to you.</p>
         </div>
-        <p class="favorites-empty" id="favorites-empty">Your collection awaits its first dream.</p>
+        <p class="favorites-empty" id="favorites-empty" data-i18n="favoritesEmpty">Your collection awaits its first dream.</p>
         <div class="exhibit-grid favorite-grid" id="favorites-grid" hidden></div>
       </section>
 
       <section class="journal-section" id="journal" aria-labelledby="journal-title">
         <div class="section-heading journal-heading">
-          <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-journal-copy="eyebrow">The quiet pages</span></p>
-          <h2 id="journal-title" data-journal-copy="heading">The Dream Journal</h2>
-          <p class="section-subtitle" data-journal-copy="subtitle">Some dreams deserve to be remembered.</p>
+          <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="journalEyebrow">The quiet pages</span></p>
+          <h2 id="journal-title" data-i18n="journalHeading">The Dream Journal</h2>
+          <p class="section-subtitle" data-i18n="journalSubtitle">Some dreams deserve to be remembered.</p>
         </div>
 
         <div class="journal-layout">
           <form class="journal-form" id="journal-form" novalidate>
-            <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-journal-copy="formHeading">Capture a dream</span></p>
+            <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="journalFormHeading">Capture a dream</span></p>
             <input id="journal-entry-id" name="entryId" type="hidden">
-            <label for="journal-entry-title" data-journal-copy="titleLabel">Dream title</label>
+            <label for="journal-entry-title" data-i18n="journalTitleLabel">Dream title</label>
             <input id="journal-entry-title" name="title" type="text" maxlength="80" autocomplete="off" required aria-describedby="journal-error">
-            <label for="journal-entry-date" data-journal-copy="dateLabel">Date</label>
+            <label for="journal-entry-date" data-i18n="journalDateLabel">Date</label>
             <input id="journal-entry-date" name="date" type="date" required aria-describedby="journal-error">
-            <label for="journal-entry-description" data-journal-copy="descriptionLabel">Dream description</label>
+            <label for="journal-entry-description" data-i18n="journalDescriptionLabel">Dream description</label>
             <textarea id="journal-entry-description" name="description" rows="6" maxlength="2000" required aria-describedby="journal-character-count journal-error"></textarea>
             <p class="journal-character-count" id="journal-character-count">0 / 2000 characters</p>
             <p class="journal-error" id="journal-error" role="alert" hidden></p>
             <p class="journal-status" id="journal-status" role="status" aria-live="polite" hidden></p>
             <div class="journal-form-actions">
-              <button class="journal-save" id="journal-save" type="submit" data-journal-copy="save">Save this dream</button>
-              <button class="journal-cancel" id="journal-cancel" type="button" data-journal-copy="cancel" hidden>Cancel edit</button>
+              <button class="journal-save" id="journal-save" type="submit" data-i18n="journalSave">Save this dream</button>
+              <button class="journal-cancel" id="journal-cancel" type="button" data-i18n="journalCancel" hidden>Cancel edit</button>
             </div>
-            <p class="journal-privacy" data-journal-copy="privacy">Your entries are stored locally in this browser and are not encrypted. Do not include sensitive personal information.</p>
+            <p class="journal-privacy" data-i18n="journalPrivacy">Your entries are stored locally in this browser and are not encrypted. Do not include sensitive personal information.</p>
           </form>
 
           <section class="journal-remembered" aria-labelledby="journal-remembered-title">
             <div class="journal-remembered-heading">
               <div>
-                <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-journal-copy="archiveEyebrow">A personal archive</span></p>
-                <h3 id="journal-remembered-title" data-journal-copy="rememberedHeading">Dreams Remembered</h3>
+                <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="journalArchiveEyebrow">A personal archive</span></p>
+                <h3 id="journal-remembered-title" data-i18n="journalRememberedHeading">Dreams Remembered</h3>
               </div>
-              <p class="journal-entry-count"><span id="journal-entry-count">0</span> <span data-journal-copy="savedCount">saved</span></p>
+              <p class="journal-entry-count"><span id="journal-entry-count">0</span> <span id="journal-saved-label" data-i18n="journalSavedCount">saved</span></p>
             </div>
-            <p class="journal-empty" id="journal-empty" data-journal-copy="empty">Your story is waiting to be written.</p>
+            <p class="journal-empty" id="journal-empty" data-i18n="journalEmpty">Your story is waiting to be written.</p>
             <div class="journal-entries" id="journal-entries" aria-live="polite"></div>
           </section>
         </div>
@@ -163,14 +191,14 @@
 
       <section class="lookup-section" id="lookup" aria-labelledby="lookup-title">
         <div class="lookup-intro">
-          <p class="eyebrow"><span class="eyebrow-rule"></span> A closer look</p>
-          <h2 id="lookup-title">Follow a symbol.</h2>
-          <p>Choose a dream symbol and language to open its interpretation.</p>
+          <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="lookupEyebrow">A closer look</span></p>
+          <h2 id="lookup-title" data-i18n="lookupTitle">Follow a symbol.</h2>
+          <p data-i18n="lookupDescription">Choose a dream symbol and language to open its interpretation.</p>
         </div>
         <form class="lookup-form" id="interpret-form" novalidate>
-          <label for="symbol">Dream symbol</label>
+          <label for="symbol" data-i18n="lookupSymbolLabel">Dream symbol</label>
           <div class="lookup-controls">
-            <input id="symbol" name="symbol" type="text" list="dream-symbols" autocomplete="off" placeholder="Try moon or forest">
+            <input id="symbol" name="symbol" type="text" list="dream-symbols" autocomplete="off" placeholder="Try moon or forest" data-i18n-placeholder="lookupPlaceholder">
             <datalist id="dream-symbols">
               <option value="moon"></option>
               <option value="butterfly"></option>
@@ -185,11 +213,11 @@
               <option value="stars"></option>
               <option value="staircase"></option>
             </datalist>
-            <select id="language" name="language" aria-label="Interpretation language">
-              <option value="en">English</option>
-              <option value="es">Español</option>
+            <select id="language" name="language" aria-label="Interpretation language" data-i18n-aria-label="lookupLanguageLabel">
+              <option value="en" data-i18n="languageEnglish">English</option>
+              <option value="es" data-i18n="languageSpanish">Español</option>
             </select>
-            <button type="submit" class="lookup-submit"><span>Interpret</span><span aria-hidden="true">↗</span></button>
+            <button type="submit" class="lookup-submit" aria-label="Interpret symbol" data-i18n-aria-label="lookupSubmit"><span data-i18n="lookupSubmit">Interpret</span><span aria-hidden="true">↗</span></button>
           </div>
           <p class="lookup-error" id="interpret-error" role="alert" hidden></p>
         </form>
@@ -197,18 +225,18 @@
     </main>
 
     <footer class="site-footer">
-      <a class="footer-mark" href="#home"><span aria-hidden="true">✦</span> The Museum of Dreams</a>
-      <p>Curated in the quiet hours.</p>
-      <a class="back-to-top" href="#home">Return to the beginning ↑</a>
+      <a class="footer-mark" href="#home"><span aria-hidden="true">✦</span> <span data-i18n="brand">The Museum of Dreams</span></a>
+      <p data-i18n="footerNote">Curated in the quiet hours.</p>
+      <a class="back-to-top" href="#home" data-i18n="backToTop">Return to the beginning ↑</a>
     </footer>
 
     <dialog class="interpretation-dialog" id="interpretation-dialog" aria-labelledby="interpret-title">
-      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close interpretation">×</button>
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close interpretation" data-i18n-aria-label="dialogClose">×</button>
       <p class="eyebrow dialog-symbol" id="dialog-symbol"></p>
       <h2 id="interpret-title"></h2>
       <p class="dialog-interpretation" id="interpret-text"></p>
       <div class="dialog-reflection">
-        <p class="eyebrow">A question to carry</p>
+        <p class="eyebrow" data-i18n="dialogReflection">A question to carry</p>
         <p id="interpret-question"></p>
       </div>
       <p class="dialog-error" id="dialog-error" role="alert" hidden></p>
