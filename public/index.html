@@ -4,20 +4,120 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#171122">
-    <title>Museum of Dreams</title>
+    <meta name="description" content="A quiet museum of dream symbols, imagination, and reflection.">
+    <title>The Museum of Dreams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/script.js" defer></script>
   </head>
   <body>
-    <main>
-      <h1>The Museum of Dreams</h1>
-      <p>Somewhere between sleep and reality.</p>
-      <p id="server-message" role="status" aria-live="polite">Connecting to server...</p>
+    <a class="skip-link" href="#collection">Skip to the exhibits</a>
 
-      <section aria-labelledby="interpret-heading">
-        <h2 id="interpret-heading">Dream Symbol Interpretation</h2>
-        <form id="interpret-form" novalidate>
-          <p>
-            <label for="symbol">Dream symbol</label>
-            <input id="symbol" name="symbol" type="text" list="dream-symbols" autocomplete="off">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#home" aria-label="The Museum of Dreams home">
+          <span class="wordmark-star" aria-hidden="true">✦</span>
+          <span>The Museum <span class="wordmark-light">of Dreams</span></span>
+        </a>
+        <nav class="main-navigation" aria-label="Main navigation">
+          <a href="#collection">The Collection</a>
+          <a href="#lookup">Interpret a Symbol</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow"><span class="eyebrow-rule"></span> A museum between worlds</p>
+          <h1 id="hero-title">The Museum<br>of Dreams</h1>
+          <p class="hero-subtitle">Somewhere between sleep and reality.</p>
+          <a class="primary-link" href="#collection">
+            <span>Explore the Exhibits</span>
+            <span class="link-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <a class="hero-coordinate" href="#collection" aria-label="Explore all twelve exhibits">
+          <span>01 <i></i> 12</span>
+          <span class="coordinate-caption">The Dream Collection</span>
+        </a>
+        <span class="hero-star hero-star-one" aria-hidden="true">✦</span>
+        <span class="hero-star hero-star-two" aria-hidden="true">·</span>
+      </section>
+
+      <section class="collection-section" id="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> The gallery <span class="heading-count">12 exhibits</span></p>
+          <h2 id="collection-title">The Dream Collection</h2>
+          <p class="section-subtitle">Every dream holds a story.</p>
+        </div>
+
+        <div class="exhibit-grid">
+          <button class="exhibit-card" type="button" data-symbol="moon" aria-label="Explore The Moon">
+            <span class="artwork artwork-moon"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><ellipse cx="320" cy="226" rx="164" ry="119" fill="none" stroke="#c4b5d9" stroke-opacity=".32"/><circle cx="315" cy="207" r="91" fill="#e9b86b"/><circle cx="351" cy="174" r="84" fill="#29213d"/><path d="M151 99l5 13 13 5-13 5-5 13-5-13-13-5 13-5zm335 184l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM433 86l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f2d89e"/><circle cx="216" cy="309" r="3" fill="#e9b86b"/><circle cx="454" cy="154" r="2" fill="#e9b86b"/></svg><span class="artwork-number">01</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Moon</span><span class="exhibit-translation">La Luna</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="butterfly" aria-label="Explore The Butterfly">
+            <span class="artwork artwork-butterfly"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><path d="M318 225C253 91 152 116 165 205c6 41 75 54 145 38-105 70-87 144-35 133 31-7 52-63 54-119 2 56 23 112 54 119 52 11 70-63-35-133 70 16 139 3 145-38 13-89-88-114-153 20z" fill="#bba8cf" fill-opacity=".72" stroke="#eed8a0" stroke-width="2"/><path d="M316 222c-48-92-107-79-97-23 5 27 38 40 95 39m10-16c48-92 107-79 97-23-5 27-38 40-95 39M319 226c-4 40-5 79-2 111" fill="none" stroke="#f2d89e" stroke-width="3"/><path d="M316 215c-8-24-20-34-35-39m45 39c8-24 20-34 35-39" fill="none" stroke="#f2d89e" stroke-width="2"/><circle cx="321" cy="91" r="3" fill="#f2d89e"/><circle cx="439" cy="327" r="3" fill="#f2d89e"/><circle cx="205" cy="327" r="2" fill="#f2d89e"/></svg><span class="artwork-number">02</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Butterfly</span><span class="exhibit-translation">La Mariposa</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="ocean" aria-label="Explore The Ocean">
+            <span class="artwork artwork-ocean"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><circle cx="446" cy="126" r="43" fill="#e9b86b" fill-opacity=".88"/><path d="M0 235c73-39 118 38 192 0s119-39 192 0 119 39 256 0v215H0z" fill="#55456f"/><path d="M0 278c73-39 118 38 192 0s119-39 192 0 119 39 256 0" fill="none" stroke="#d5c2df" stroke-opacity=".75" stroke-width="3"/><path d="M0 329c73-39 118 38 192 0s119-39 192 0 119 39 256 0" fill="none" stroke="#e9b86b" stroke-opacity=".8" stroke-width="2"/><path d="M0 378c73-39 118 38 192 0s119-39 192 0 119 39 256 0" fill="none" stroke="#c4b5d9" stroke-opacity=".55" stroke-width="2"/><circle cx="155" cy="113" r="3" fill="#f2d89e"/><circle cx="247" cy="163" r="2" fill="#f2d89e"/><circle cx="533" cy="210" r="3" fill="#f2d89e"/></svg><span class="artwork-number">03</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Ocean</span><span class="exhibit-translation">El Océano</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="door" aria-label="Explore The Hidden Door">
+            <span class="artwork artwork-door"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><path d="M196 390V211a124 124 0 0 1 248 0v179z" fill="#211a32" stroke="#e9b86b" stroke-width="5"/><path d="M226 390V214a94 94 0 0 1 188 0v176z" fill="#75608c" fill-opacity=".56" stroke="#c4b5d9" stroke-opacity=".7" stroke-width="2"/><path d="M253 390V218a67 67 0 0 1 134 0v172z" fill="#f0c77b" fill-opacity=".3"/><path d="M281 390V220a39 39 0 0 1 78 0v170z" fill="#f6dea4" fill-opacity=".55"/><circle cx="347" cy="291" r="5" fill="#f6dea4"/><path d="M93 390h454M138 350h67m230 0h67M157 308h48m230 0h48" stroke="#e9b86b" stroke-opacity=".62" stroke-width="2"/><path d="M125 110l4 11 11 4-11 4-4 11-4-11-11-4 11-4zm370 45l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f2d89e"/></svg><span class="artwork-number">04</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Hidden Door</span><span class="exhibit-translation">La Puerta Oculta</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="mirror" aria-label="Explore The Mirror">
+            <span class="artwork artwork-mirror"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><ellipse cx="320" cy="218" rx="126" ry="166" fill="#211a32" stroke="#e9b86b" stroke-width="8"/><ellipse cx="320" cy="218" rx="108" ry="148" fill="#9c8cab" fill-opacity=".34" stroke="#f2d89e" stroke-opacity=".75" stroke-width="2"/><path d="M320 72a108 148 0 0 1 0 292c51-37 75-90 75-146s-24-109-75-146z" fill="#c4b5d9" fill-opacity=".2"/><path d="M235 201c25-41 57-61 96-62m-98 104c35-18 83-18 130 0" fill="none" stroke="#f0dcad" stroke-opacity=".72" stroke-width="3"/><path d="M260 388h120m-94 0 14 29h32l14-29" fill="none" stroke="#e9b86b" stroke-width="5"/><circle cx="320" cy="40" r="4" fill="#f2d89e"/><circle cx="168" cy="223" r="3" fill="#f2d89e"/><circle cx="472" cy="223" r="3" fill="#f2d89e"/></svg><span class="artwork-number">05</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Mirror</span><span class="exhibit-translation">El Espejo</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="flight" aria-label="Explore Flight">
+            <span class="artwork artwork-flight"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><path d="M94 259c77-12 129-48 200-91 18-11 39-12 57 1 55 38 109 70 193 87-59 13-109 13-155 6 35 28 62 54 86 83-55-20-108-54-153-100-50 37-99 69-158 92 20-31 45-59 75-82-47 10-94 12-145 4z" fill="#d5c2df" fill-opacity=".83" stroke="#f2d89e" stroke-width="2"/><path d="M128 184c83 25 139 18 201-16m-138 149c-34 16-61 31-91 42" fill="none" stroke="#f2d89e" stroke-opacity=".68" stroke-width="2"/><path d="M300 111c9 20 24 29 45 32-21 4-36 13-45 33-9-20-24-29-45-33 21-3 36-12 45-32zM480 126l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#e9b86b"/><circle cx="180" cy="118" r="3" fill="#f2d89e"/><circle cx="533" cy="303" r="2" fill="#f2d89e"/></svg><span class="artwork-number">06</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">Flight</span><span class="exhibit-translation">El Vuelo</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="hourglass" aria-label="Explore The Hourglass">
+            <span class="artwork artwork-hourglass"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><path d="M214 94h212m-212 262h212M239 100c0 65 29 91 81 125-52 34-81 60-81 125m162-250c0 65-29 91-81 125 52 34 81 60 81 125" fill="none" stroke="#e9b86b" stroke-width="7"/><path d="M251 111h138c-2 43-27 69-69 99-42-30-67-56-69-99zm0 224h138c-2-43-27-69-69-99-42 30-67 56-69 99z" fill="#c4b5d9" fill-opacity=".26" stroke="#f2d89e" stroke-width="2"/><path d="M280 128h80c-7 23-22 40-40 54-18-14-33-31-40-54zm0 190h80c-7-23-22-40-40-54-18 14-33 31-40 54z" fill="#e9b86b" fill-opacity=".76"/><circle cx="320" cy="225" r="4" fill="#fff0c8"/><path d="M158 225h38m248 0h38" stroke="#c4b5d9" stroke-opacity=".65" stroke-width="2"/><circle cx="179" cy="161" r="3" fill="#f2d89e"/><circle cx="458" cy="294" r="3" fill="#f2d89e"/></svg><span class="artwork-number">07</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Hourglass</span><span class="exhibit-translation">El Reloj de Arena</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="rose" aria-label="Explore The Rose">
+            <span class="artwork artwork-rose"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><path d="M320 210c-6 68-7 121-4 191m0-107c-34-39-69-42-105-24 30 33 65 48 104 42m5-54c31-42 68-51 108-36-26 39-62 59-105 56" fill="none" stroke="#b6aa95" stroke-width="5"/><path d="M211 270c28-18 63-17 105 13-42 16-76 12-105-13zm216-53c-35-7-66 7-96 42 46 2 77-11 96-42z" fill="#a49b79" fill-opacity=".72"/><path d="M319 213c-45-31-55-70-22-89 14-8 28 0 29 17 10-36 48-40 59-14 15 34-20 66-66 86z" fill="#c47d91" stroke="#f0c0c6" stroke-width="3"/><path d="M319 211c-24-21-19-48 2-51 15-2 20 14 9 28 27-29 52-18 41 1-8 14-28 17-52 22z" fill="#e9b86b"/><circle cx="320" cy="213" r="8" fill="#e9b86b"/><circle cx="171" cy="120" r="3" fill="#f2d89e"/><circle cx="465" cy="135" r="2" fill="#f2d89e"/></svg><span class="artwork-number">08</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Rose</span><span class="exhibit-translation">La Rosa</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="ex" aria-label="Explore The Former Lover">
+            <span class="artwork artwork-ex"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><path d="M171 229c51-106 247-106 298 0-51 107-247 107-298 0z" fill="none" stroke="#c4b5d9" stroke-opacity=".58" stroke-width="2"/><circle cx="235" cy="225" r="61" fill="#e9b86b" fill-opacity=".78"/><circle cx="265" cy="205" r="57" fill="#352944"/><circle cx="405" cy="225" r="61" fill="#c4b5d9" fill-opacity=".8"/><circle cx="375" cy="205" r="57" fill="#2b223c"/><path d="M318 197c-14-20-41-10-34 12 4 12 18 22 36 37 18-15 32-25 36-37 7-22-20-32-34-12z" fill="none" stroke="#e9b86b" stroke-width="3"/><path d="M243 321c48 26 106 26 154 0" fill="none" stroke="#e9b86b" stroke-opacity=".62" stroke-width="2" stroke-dasharray="4 8"/><circle cx="320" cy="112" r="3" fill="#f2d89e"/><circle cx="145" cy="153" r="2" fill="#f2d89e"/><circle cx="495" cy="153" r="2" fill="#f2d89e"/></svg><span class="artwork-number">09</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Former Lover</span><span class="exhibit-translation">El Amor del Pasado</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="forest" aria-label="Explore The Forest">
+            <span class="artwork artwork-forest"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><circle cx="462" cy="112" r="43" fill="#e9b86b" fill-opacity=".84"/><path d="M94 376 177 224l-53 4 77-128 77 128-53-4 83 152zm188 0 76-138-47 3 69-111 69 111-47-3 77 138zm-70-31 50-94-31 2 47-74 47 74-31-2 50 94z" fill="#38304b" stroke="#8c7c9f" stroke-width="2"/><path d="M70 379h500" stroke="#e9b86b" stroke-opacity=".55" stroke-width="2"/><path d="M321 375V270m-22 35h44m-43 26h42" stroke="#d7c2d9" stroke-opacity=".55" stroke-width="2"/><circle cx="146" cy="117" r="3" fill="#f2d89e"/><circle cx="350" cy="86" r="2" fill="#f2d89e"/><circle cx="522" cy="205" r="3" fill="#f2d89e"/></svg><span class="artwork-number">10</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Forest</span><span class="exhibit-translation">El Bosque</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="stars" aria-label="Explore The Stars">
+            <span class="artwork artwork-stars"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><path d="m155 298 89-135 97 76 90-121 62 150-120 81-100-22z" fill="none" stroke="#c4b5d9" stroke-opacity=".58" stroke-width="2"/><path d="M244 163l-15 27 30 2zm97 76-18 32 35 2zm90-121-15 27 30 2zm62 150-18 32 35 2zm-120 81-15 27 30 2zm-100-22-15 27 30 2z" fill="#e9b86b"/><path d="M320 80l6 17 18 1-14 11 5 18-15-10-15 10 5-18-14-11 18-1zM146 113l4 12 13 1-10 8 4 12-11-7-10 7 4-12-10-8 13-1zm364 236 4 12 13 1-10 8 4 12-11-7-10 7 4-12-10-8 13-1z" fill="#f2d89e"/></svg><span class="artwork-number">11</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Stars</span><span class="exhibit-translation">Las Estrellas</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="exhibit-card" type="button" data-symbol="staircase" aria-label="Explore The Staircase">
+            <span class="artwork artwork-staircase"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><path d="M238 367V196a82 82 0 0 1 164 0v171" fill="#30263f" stroke="#e9b86b" stroke-width="4"/><path d="M272 367V199a48 48 0 0 1 96 0v168" fill="#a58ba6" fill-opacity=".56" stroke="#f2d89e" stroke-width="2"/><path d="M320 154v55m0 0 8-13m-8 13-8-13" fill="none" stroke="#fff0c8" stroke-width="3"/><path d="M85 367h132v-31h67v-31h51v-31h46v-31h52v-31h75v155H85z" fill="#4c3b5f" stroke="#d1b68a" stroke-width="2"/><path d="M85 367h132m-65-31h132m-65-31h116m-65-31h111m-59-31h104" stroke="#e9b86b" stroke-width="2"/><circle cx="152" cy="127" r="3" fill="#f2d89e"/><circle cx="466" cy="111" r="2" fill="#f2d89e"/></svg><span class="artwork-number">12</span></span>
+            <span class="exhibit-caption"><span><span class="exhibit-title">The Staircase</span><span class="exhibit-translation">La Escalera</span></span><span class="exhibit-arrow" aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="lookup-section" id="lookup" aria-labelledby="lookup-title">
+        <div class="lookup-intro">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> A closer look</p>
+          <h2 id="lookup-title">Follow a symbol.</h2>
+          <p>Choose a dream symbol and language to open its interpretation.</p>
+        </div>
+        <form class="lookup-form" id="interpret-form" novalidate>
+          <label for="symbol">Dream symbol</label>
+          <div class="lookup-controls">
+            <input id="symbol" name="symbol" type="text" list="dream-symbols" autocomplete="off" placeholder="Try moon or forest">
             <datalist id="dream-symbols">
               <option value="moon"></option>
               <option value="butterfly"></option>
@@ -32,75 +132,33 @@
               <option value="stars"></option>
               <option value="staircase"></option>
             </datalist>
-          </p>
-          <p>
-            <label for="language">Language</label>
-            <select id="language" name="language">
+            <select id="language" name="language" aria-label="Interpretation language">
               <option value="en">English</option>
               <option value="es">Español</option>
             </select>
-          </p>
-          <button type="submit">Interpret symbol</button>
+            <button type="submit" class="lookup-submit"><span>Interpret</span><span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="lookup-error" id="interpret-error" role="alert" hidden></p>
         </form>
-        <p id="interpret-error" role="alert" hidden></p>
-        <section id="interpret-result" aria-live="polite" hidden>
-          <h3 id="interpret-title"></h3>
-          <p id="interpret-text"></p>
-          <p id="interpret-question"></p>
-        </section>
       </section>
     </main>
-    <script>
-      const serverMessage = document.querySelector('#server-message');
 
-      fetch('/api/hello')
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error('The server returned an error.');
-          }
+    <footer class="site-footer">
+      <a class="footer-mark" href="#home"><span aria-hidden="true">✦</span> The Museum of Dreams</a>
+      <p>Curated in the quiet hours.</p>
+      <a class="back-to-top" href="#home">Return to the beginning ↑</a>
+    </footer>
 
-          return response.json();
-        })
-        .then((data) => {
-          serverMessage.textContent = data.message;
-        })
-        .catch(() => {
-          serverMessage.textContent = 'Unable to load the server response.';
-        });
-
-      const interpretForm = document.querySelector('#interpret-form');
-      const interpretError = document.querySelector('#interpret-error');
-      const interpretResult = document.querySelector('#interpret-result');
-
-      interpretForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        interpretError.hidden = true;
-        interpretResult.hidden = true;
-
-        try {
-          const response = await fetch('/api/interpret', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              symbol: interpretForm.elements.symbol.value,
-              language: interpretForm.elements.language.value
-            })
-          });
-          const data = await response.json();
-
-          if (!response.ok) {
-            throw new Error(data.error || 'The interpretation could not be loaded.');
-          }
-
-          document.querySelector('#interpret-title').textContent = data.title;
-          document.querySelector('#interpret-text').textContent = data.interpretation;
-          document.querySelector('#interpret-question').textContent = data.question;
-          interpretResult.hidden = false;
-        } catch (error) {
-          interpretError.textContent = error.message || 'Unable to contact the server.';
-          interpretError.hidden = false;
-        }
-      });
-    </script>
+    <dialog class="interpretation-dialog" id="interpretation-dialog" aria-labelledby="interpret-title">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close interpretation">×</button>
+      <p class="eyebrow dialog-symbol" id="dialog-symbol"></p>
+      <h2 id="interpret-title"></h2>
+      <p class="dialog-interpretation" id="interpret-text"></p>
+      <div class="dialog-reflection">
+        <p class="eyebrow">A question to carry</p>
+        <p id="interpret-question"></p>
+      </div>
+      <p class="dialog-error" id="dialog-error" role="alert" hidden></p>
+    </dialog>
   </body>
 </html>
