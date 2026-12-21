@@ -24,6 +24,7 @@
         <nav class="main-navigation" aria-label="Main navigation">
           <a href="#collection">The Collection</a>
           <a id="favorites-link" href="#favorites" aria-label="Favorites, 0 saved exhibits">Favorites <span id="favorite-count-nav">0</span></a>
+          <a href="#journal" data-journal-copy="nav">Dream Journal</a>
           <a href="#lookup">Interpret a Symbol</a>
         </nav>
       </div>
@@ -117,6 +118,47 @@
         </div>
         <p class="favorites-empty" id="favorites-empty">Your collection awaits its first dream.</p>
         <div class="exhibit-grid favorite-grid" id="favorites-grid" hidden></div>
+      </section>
+
+      <section class="journal-section" id="journal" aria-labelledby="journal-title">
+        <div class="section-heading journal-heading">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-journal-copy="eyebrow">The quiet pages</span></p>
+          <h2 id="journal-title" data-journal-copy="heading">The Dream Journal</h2>
+          <p class="section-subtitle" data-journal-copy="subtitle">Some dreams deserve to be remembered.</p>
+        </div>
+
+        <div class="journal-layout">
+          <form class="journal-form" id="journal-form" novalidate>
+            <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-journal-copy="formHeading">Capture a dream</span></p>
+            <input id="journal-entry-id" name="entryId" type="hidden">
+            <label for="journal-entry-title" data-journal-copy="titleLabel">Dream title</label>
+            <input id="journal-entry-title" name="title" type="text" maxlength="80" autocomplete="off" required aria-describedby="journal-error">
+            <label for="journal-entry-date" data-journal-copy="dateLabel">Date</label>
+            <input id="journal-entry-date" name="date" type="date" required aria-describedby="journal-error">
+            <label for="journal-entry-description" data-journal-copy="descriptionLabel">Dream description</label>
+            <textarea id="journal-entry-description" name="description" rows="6" maxlength="2000" required aria-describedby="journal-character-count journal-error"></textarea>
+            <p class="journal-character-count" id="journal-character-count">0 / 2000 characters</p>
+            <p class="journal-error" id="journal-error" role="alert" hidden></p>
+            <p class="journal-status" id="journal-status" role="status" aria-live="polite" hidden></p>
+            <div class="journal-form-actions">
+              <button class="journal-save" id="journal-save" type="submit" data-journal-copy="save">Save this dream</button>
+              <button class="journal-cancel" id="journal-cancel" type="button" data-journal-copy="cancel" hidden>Cancel edit</button>
+            </div>
+            <p class="journal-privacy" data-journal-copy="privacy">Your entries are stored locally in this browser and are not encrypted. Do not include sensitive personal information.</p>
+          </form>
+
+          <section class="journal-remembered" aria-labelledby="journal-remembered-title">
+            <div class="journal-remembered-heading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-journal-copy="archiveEyebrow">A personal archive</span></p>
+                <h3 id="journal-remembered-title" data-journal-copy="rememberedHeading">Dreams Remembered</h3>
+              </div>
+              <p class="journal-entry-count"><span id="journal-entry-count">0</span> <span data-journal-copy="savedCount">saved</span></p>
+            </div>
+            <p class="journal-empty" id="journal-empty" data-journal-copy="empty">Your story is waiting to be written.</p>
+            <div class="journal-entries" id="journal-entries" aria-live="polite"></div>
+          </section>
+        </div>
       </section>
 
       <section class="lookup-section" id="lookup" aria-labelledby="lookup-title">
