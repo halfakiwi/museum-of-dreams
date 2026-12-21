@@ -871,7 +871,7 @@ a {
   border: 1px solid rgb(233 184 107 / 58%);
   border-radius: 2px;
   background: var(--button-surface);
-  color: var(--text);
+  color: var(--gold);
   cursor: pointer;
   transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
