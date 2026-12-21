@@ -11,6 +11,44 @@
       <h1>The Museum of Dreams</h1>
       <p>Somewhere between sleep and reality.</p>
       <p id="server-message" role="status" aria-live="polite">Connecting to server...</p>
+
+      <section aria-labelledby="interpret-heading">
+        <h2 id="interpret-heading">Dream Symbol Interpretation</h2>
+        <form id="interpret-form" novalidate>
+          <p>
+            <label for="symbol">Dream symbol</label>
+            <input id="symbol" name="symbol" type="text" list="dream-symbols" autocomplete="off">
+            <datalist id="dream-symbols">
+              <option value="moon"></option>
+              <option value="butterfly"></option>
+              <option value="ocean"></option>
+              <option value="door"></option>
+              <option value="mirror"></option>
+              <option value="flight"></option>
+              <option value="hourglass"></option>
+              <option value="rose"></option>
+              <option value="ex"></option>
+              <option value="forest"></option>
+              <option value="stars"></option>
+              <option value="staircase"></option>
+            </datalist>
+          </p>
+          <p>
+            <label for="language">Language</label>
+            <select id="language" name="language">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </p>
+          <button type="submit">Interpret symbol</button>
+        </form>
+        <p id="interpret-error" role="alert" hidden></p>
+        <section id="interpret-result" aria-live="polite" hidden>
+          <h3 id="interpret-title"></h3>
+          <p id="interpret-text"></p>
+          <p id="interpret-question"></p>
+        </section>
+      </section>
     </main>
     <script>
       const serverMessage = document.querySelector('#server-message');
@@ -29,6 +67,40 @@
         .catch(() => {
           serverMessage.textContent = 'Unable to load the server response.';
         });
+
+      const interpretForm = document.querySelector('#interpret-form');
+      const interpretError = document.querySelector('#interpret-error');
+      const interpretResult = document.querySelector('#interpret-result');
+
+      interpretForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        interpretError.hidden = true;
+        interpretResult.hidden = true;
+
+        try {
+          const response = await fetch('/api/interpret', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              symbol: interpretForm.elements.symbol.value,
+              language: interpretForm.elements.language.value
+            })
+          });
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.error || 'The interpretation could not be loaded.');
+          }
+
+          document.querySelector('#interpret-title').textContent = data.title;
+          document.querySelector('#interpret-text').textContent = data.interpretation;
+          document.querySelector('#interpret-question').textContent = data.question;
+          interpretResult.hidden = false;
+        } catch (error) {
+          interpretError.textContent = error.message || 'Unable to contact the server.';
+          interpretError.hidden = false;
+        }
+      });
     </script>
   </body>
 </html>
