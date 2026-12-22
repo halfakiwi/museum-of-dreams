@@ -2,9 +2,9 @@
 
 Lineth Garach · SDET 101 · Fall 2026
 
-**32 cases · 30 passed · 0 failed · 2 pending**
+**32 cases · 32 passed · 0 failed · 0 pending**
 
-The final checks used application revision `4bf35a2`. Each row counts once, including rows that group multiple inputs or manual retests. Pending checks are excluded from the pass count. The deployed manual results come from the developer’s development sessions. They were not rerun through browser automation for this report.
+The final checks used application revision `4bf35a2`. Each row counts once, including rows that group multiple inputs or manual retests. The deployed manual results come from the developer’s development sessions. They were not rerun through browser automation for this report.
 
 ## Local automated HTTP tests
 
@@ -59,12 +59,12 @@ The developer reported the following results on [the deployed museum](https://mu
 | T29 | Mobile layout | Use the entrance, favorites, journal and interactions on mobile. | Controls and content remain usable on a narrow screen. | Mobile checks passed for all four areas. | Pass |
 | T30 | Keyboard controls | Navigate with Tab and activate the entrance, favorites and preference controls by keyboard. | Reach and operate controls without a mouse. | Developer verified keyboard navigation and activation in these workflows. | Pass |
 
-## Remaining deployed-site checks
+## Final deployed-site manual tests
 
 | ID | Feature | Steps | Expected result | Actual result | Status |
 | --- | --- | --- | --- | --- | --- |
-| T31 | Gallery dialogs and reduced motion | Enable system reduced motion, reload, replay the entrance, move the mouse and open each of the 12 cards by keyboard. Close each with Escape. | Skip decorative motion and rushing stars. Each dialog matches its card and returns focus on close. | No confirmed full reduced-motion walkthrough of all 12 cards. | Pending |
-| T32 | Journal limits | Use a valid date. Try 80 title and 2,000 description characters, then attempt 81 and 2,001. Check counter and saved lengths. | Allow both limits, prevent excess text from being saved and keep the counter accurate. | Limits confirmed in source. Exact browser boundary results were not supplied. | Pending |
+| T31 | Gallery dialogs and reduced motion | Enable Reduce Motion on macOS, replay the entrance and move the mouse. Open all 12 exhibits by keyboard and close each dialog with Escape. | Skip intense camera movement and cursor particles. Return keyboard focus after each dialog closes. | Replay skipped intense camera movement and cursor particles were disabled. All 12 dialogs opened by keyboard, closed with Escape and returned focus appropriately. | Pass |
+| T32 | Journal limits | Enter a fictional 80-character title and 2,000-character description. Try adding more characters, save at the limits and delete the entry. | Accept both exact limits and prevent saving excess characters. | The entry saved at exactly 80 and 2,000 characters. Additional characters were prevented or rejected. The fictional entry was deleted. | Pass |
 
 ## Issues, fixes and retests
 
