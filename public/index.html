@@ -34,6 +34,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
     <script src="/script.js" defer></script>
+    <script src="/magic.js" defer></script>
   </head>
   <body>
     <section class="museum-entrance" id="museum-entrance" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="entrance-title" aria-describedby="entrance-subtitle">
@@ -198,6 +199,7 @@
           <p class="section-subtitle" data-i18n="gallerySubtitle">Every dream holds a story.</p>
         </div>
 
+        <span class="gallery-stars" aria-hidden="true">✧　✦　·</span>
         <div class="exhibit-grid">
           <button class="exhibit-card" type="button" data-symbol="moon" aria-label="Explore The Moon">
             <span class="artwork artwork-moon"><svg class="artwork-illustration" viewBox="0 0 640 450" aria-hidden="true"><ellipse cx="320" cy="226" rx="164" ry="119" fill="none" stroke="#c4b5d9" stroke-opacity=".32"/><circle cx="315" cy="207" r="91" fill="#e9b86b"/><circle cx="351" cy="174" r="84" fill="#29213d"/><path d="M151 99l5 13 13 5-13 5-5 13-5-13-13-5 13-5zm335 184l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM433 86l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f2d89e"/><circle cx="216" cy="309" r="3" fill="#e9b86b"/><circle cx="454" cy="154" r="2" fill="#e9b86b"/></svg><span class="artwork-number">01</span></span>
@@ -354,5 +356,6 @@
       </div>
       <p class="dialog-error" id="dialog-error" role="alert" hidden></p>
     </dialog>
+    <div class="stardust" aria-hidden="true"></div>
   </body>
 </html>

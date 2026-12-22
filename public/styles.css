@@ -1961,3 +1961,142 @@ body {
   transition-duration: 800ms, 800ms, 800ms, 200ms;
   transition-timing-function: ease;
 }
+
+/* Keep the effects outside the artwork, forms and translated labels. */
+.stardust {
+  --dust-gold: #ffda88;
+  --dust-lavender: #dfc6ff;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  contain: strict;
+}
+
+[data-theme="light"] .stardust {
+  --dust-gold: #bc771d;
+  --dust-lavender: #9662bc;
+}
+
+.stardust, .stardust *, .gallery-stars, .hero-image, .hero-shade {
+  pointer-events: none;
+}
+
+.stardust span {
+  position: absolute;
+  line-height: 1;
+  text-shadow: 0 0 5px currentColor;
+  animation: dust-drift ease-out both;
+}
+
+.stardust .dot {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 5px currentColor;
+}
+
+.stardust .ripple {
+  width: 68px;
+  height: 68px;
+  border: 1px solid;
+  border-radius: 50%;
+  animation-name: dust-ring;
+}
+
+@keyframes dust-drift {
+  from { opacity: var(--alpha); transform: translate(-50%, -50%); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.45); }
+}
+
+@keyframes dust-ring {
+  from { opacity: .7; transform: translate(-50%, -50%) scale(.18); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+.collection-section {
+  position: relative;
+}
+
+.gallery-stars {
+  position: absolute;
+  top: 92px;
+  right: 5%;
+  color: var(--gold);
+  font-size: 18px;
+}
+
+@media (max-width: 760px) {
+  .gallery-stars { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-star, .gallery-stars {
+    animation: celestial-float 7s ease-in-out infinite alternate;
+  }
+
+  .hero-star-two, .gallery-stars {
+    animation-delay: -4s;
+    animation-duration: 9s;
+  }
+
+  .hero-image::after {
+    animation: celestial-float 14s ease-in-out infinite alternate;
+  }
+
+  :is(.primary-link, .journal-save, .lookup-submit) {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--gold) 14%, transparent);
+  }
+
+  :is(.primary-link, .journal-save, .lookup-submit):is(:hover, :focus-visible) {
+    box-shadow: 0 0 22px color-mix(in srgb, var(--gold) 28%, transparent);
+  }
+
+  :is(.primary-link, .journal-save, .lookup-submit):is(:hover, :focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 32%, rgb(255 248 220 / 17%), transparent 68%);
+    animation: museum-shimmer 850ms ease-out both;
+  }
+
+  /* Native close releases focus immediately. Supporting browsers paint the exit. */
+  .interpretation-dialog, .interpretation-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 170ms ease, filter 170ms ease, background-color 800ms ease;
+    transition: opacity 170ms ease, filter 170ms ease, background-color 800ms ease,
+      display 170ms allow-discrete, overlay 170ms allow-discrete;
+  }
+
+  .interpretation-dialog {
+    filter: blur(4px);
+  }
+
+  .interpretation-dialog:not([open]), .interpretation-dialog:not([open])::backdrop {
+    pointer-events: none;
+  }
+
+  .interpretation-dialog[open], .interpretation-dialog[open]::backdrop {
+    opacity: 1;
+    filter: none;
+  }
+
+  @starting-style {
+    .interpretation-dialog[open], .interpretation-dialog[open]::backdrop { opacity: 0; }
+    .interpretation-dialog[open] { filter: blur(4px); }
+  }
+}
+
+@keyframes celestial-float {
+  from { translate: 0 -4px; }
+  to { translate: 0 7px; }
+}
+
+@keyframes museum-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
