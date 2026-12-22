@@ -19,6 +19,15 @@
         }
       } catch {
       }
+      try {
+        if (sessionStorage.getItem('museum-of-dreams-entrance-seen') === 'true') {
+          document.documentElement.dataset.entranceSeen = 'true';
+        } else {
+          document.documentElement.dataset.entranceActive = 'true';
+        }
+      } catch {
+        document.documentElement.dataset.entranceActive = 'true';
+      }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +36,109 @@
     <script src="/script.js" defer></script>
   </head>
   <body>
+    <section class="museum-entrance" id="museum-entrance" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="entrance-title" aria-describedby="entrance-subtitle">
+      <div class="entrance-atmosphere" aria-hidden="true"></div>
+      <div class="entrance-controls">
+        <button class="theme-toggle entrance-theme-toggle" type="button" aria-label="Switch to Daydreams light theme" title="Switch to Daydreams light theme">
+          <svg class="theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle class="theme-sun" cx="12" cy="12" r="4"></circle>
+            <path class="theme-sun-rays" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            <path class="theme-moon" d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1z"></path>
+          </svg>
+          <span class="theme-toggle-label">Midnight Dreams</span>
+        </button>
+        <div class="language-switch entrance-language-switch" role="group" aria-label="Choose language" data-i18n-aria-label="languageSwitchLabel">
+          <button type="button" data-language="en" aria-pressed="true" aria-label="Switch to English" title="Switch to English" data-i18n-aria-label="switchEnglish" data-i18n-title="switchEnglish">EN</button>
+          <button type="button" data-language="es" aria-pressed="false" aria-label="Switch to Spanish" title="Switch to Spanish" data-i18n-aria-label="switchSpanish" data-i18n-title="switchSpanish">ES</button>
+        </div>
+      </div>
+
+      <div class="entrance-stage" aria-hidden="true">
+        <div class="entrance-camera">
+          <svg class="entrance-architecture" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <radialGradient id="entrance-passage-glow" cx="50%" cy="44%" r="60%">
+                <stop offset="0" stop-color="var(--entrance-light)" stop-opacity=".96"></stop>
+                <stop offset=".38" stop-color="var(--entrance-light)" stop-opacity=".4"></stop>
+                <stop offset="1" stop-color="var(--entrance-light)" stop-opacity="0"></stop>
+              </radialGradient>
+              <linearGradient id="entrance-gate-metal" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="var(--entrance-gate-light)"></stop>
+                <stop offset=".48" stop-color="var(--entrance-gate-dark)"></stop>
+                <stop offset="1" stop-color="var(--entrance-gate-light)"></stop>
+              </linearGradient>
+              <linearGradient id="entrance-gate-shadow" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="var(--entrance-gate-dark)"></stop>
+                <stop offset="1" stop-color="var(--entrance-gate-shadow)"></stop>
+              </linearGradient>
+              <g id="gate-crown" stroke="url(#entrance-gate-metal)" stroke-width="6" fill="none">
+                <path d="M252 315Q332 308 394 244T600 156V315Z" fill="url(#entrance-gate-shadow)"></path>
+                <path d="M317 315Q364 300 422 246T582 176V315M374 315Q458 216 562 202V315"></path>
+                <path d="M410 314C448 253 498 267 482 292S447 285 462 282M486 315C545 315 566 224 525 227S503 277 527 259"></path>
+                <path d="M580 155L590 119 600 155 590 187Z" fill="var(--entrance-gold)"></path>
+              </g>
+              <g id="gate-star" fill="var(--entrance-light)">
+                <path d="M0-46L6-7 32 0 6 7 0 46-6 7-32 0-6-7Z"></path>
+                <circle r="38" fill="none" stroke="var(--entrance-gold)" stroke-width="2" stroke-dasharray="2 6"></circle>
+              </g>
+            </defs>
+            <ellipse cx="600" cy="390" rx="380" ry="360" fill="url(#entrance-passage-glow)" class="entrance-passage-light"></ellipse>
+            <path d="M95 820V360C95 83 293 18 600 18s505 65 505 342v460" fill="none" stroke="var(--entrance-stone-edge)" stroke-width="34"></path>
+            <path d="M142 820V365C142 113 316 66 600 66s458 47 458 299v455" fill="none" stroke="var(--entrance-gold)" stroke-opacity=".58" stroke-width="3"></path>
+            <path d="M184 820V371C184 151 338 112 600 112s416 39 416 259v449" fill="none" stroke="var(--entrance-stone-edge)" stroke-opacity=".75" stroke-width="10"></path>
+            <path d="M103 820h994M145 720h910M157 253h87m712 0h87M202 163h71m654 0h71" fill="none" stroke="var(--entrance-gold)" stroke-opacity=".55" stroke-width="3"></path>
+            <path d="M115 315h58v505h-58zm914 0h58v505h-58z" fill="var(--entrance-stone)" stroke="var(--entrance-gold)" stroke-opacity=".65" stroke-width="3"></path>
+            <path d="M91 305h106v20H91zm906 0h106v20H997zM75 800h138v24H75zm912 0h138v24H987z" fill="url(#entrance-gate-metal)"></path>
+            <g class="entrance-gate entrance-gate-left">
+              <use href="#gate-crown"></use>
+              <path d="M252 315h348v470H252z" fill="url(#entrance-gate-shadow)" stroke="url(#entrance-gate-metal)" stroke-width="10"></path>
+              <path d="M274 336h304v428H274z" fill="none" stroke="var(--entrance-gold)" stroke-opacity=".74" stroke-width="3"></path>
+              <path d="M300 355v390m42-390v390m42-390v390m42-390v390m42-390v390m42-390v390m42-390v390" stroke="var(--entrance-gate-light)" stroke-opacity=".76" stroke-width="7"></path>
+              <path d="M281 485h291M281 628h291" stroke="var(--entrance-gold)" stroke-opacity=".66" stroke-width="4"></path>
+              <path d="M426 382c-53 45-77 91-77 148 0 57 24 104 77 148 53-44 77-91 77-148 0-57-24-103-77-148z" fill="none" stroke="var(--entrance-gold)" stroke-opacity=".82" stroke-width="4"></path>
+              <path d="M426 424c-26 33-38 67-38 106s12 74 38 107c26-33 38-68 38-107s-12-73-38-106z" fill="none" stroke="var(--entrance-gate-light)" stroke-opacity=".75" stroke-width="3"></path>
+              <path d="M426 466l12 49-12 49-12-49z" fill="var(--entrance-gold)" fill-opacity=".85"></path>
+              <circle cx="563" cy="555" r="8" fill="var(--entrance-gold)"></circle>
+              <path d="M275 355l-12-19m288 19 12-19M275 744l-12 20m288-20 12 20" stroke="var(--entrance-gate-light)" stroke-width="3"></path>
+              <use href="#gate-star" x="426" y="530"></use>
+            </g>
+            <g class="entrance-gate entrance-gate-right">
+              <use href="#gate-crown" transform="translate(1200 0) scale(-1 1)"></use>
+              <path d="M600 315h348v470H600z" fill="url(#entrance-gate-shadow)" stroke="url(#entrance-gate-metal)" stroke-width="10"></path>
+              <path d="M622 336h304v428H622z" fill="none" stroke="var(--entrance-gold)" stroke-opacity=".74" stroke-width="3"></path>
+              <path d="M642 355v390m42-390v390m42-390v390m42-390v390m42-390v390m42-390v390m42-390v390" stroke="var(--entrance-gate-light)" stroke-opacity=".76" stroke-width="7"></path>
+              <path d="M629 485h291M629 628h291" stroke="var(--entrance-gold)" stroke-opacity=".66" stroke-width="4"></path>
+              <path d="M774 382c-53 45-77 91-77 148 0 57 24 104 77 148 53-44 77-91 77-148 0-57-24-103-77-148z" fill="none" stroke="var(--entrance-gold)" stroke-opacity=".82" stroke-width="4"></path>
+              <path d="M774 424c-26 33-38 67-38 106s12 74 38 107c26-33 38-68 38-107s-12-73-38-106z" fill="none" stroke="var(--entrance-gate-light)" stroke-opacity=".75" stroke-width="3"></path>
+              <path d="M774 466l12 49-12 49-12-49z" fill="var(--entrance-gold)" fill-opacity=".85"></path>
+              <circle cx="637" cy="555" r="8" fill="var(--entrance-gold)"></circle>
+              <path d="M623 355l-12-19m288 19 12-19M623 744l-12 20m288-20 12 20" stroke="var(--entrance-gate-light)" stroke-width="3"></path>
+              <use href="#gate-star" x="774" y="530"></use>
+            </g>
+            <path d="M600 62v95m-18-47 18-22 18 22-18 22m-44 0h88" fill="none" stroke="var(--entrance-gold)" stroke-width="3"></path>
+            <g fill="var(--entrance-light)">
+              <path d="M546 35a60 60 0 0 0 108 0 56 56 0 0 1-108 0"></path>
+              <use href="#gate-star" transform="translate(600 43) scale(.66)"></use>
+              <use href="#gate-star" transform="translate(332 169) scale(.6)"></use>
+              <use href="#gate-star" transform="translate(868 169) scale(.6)"></use>
+            </g>
+            <path d="M78 350h30m984 0h30M213 150l28 28m718-28-28 28" stroke="var(--entrance-gold)" stroke-opacity=".5" stroke-width="3"></path>
+          </svg>
+        </div>
+        <div class="entrance-light-well"></div>
+        <div class="entrance-mist"></div>
+      </div>
+
+      <div class="entrance-flight-stars" id="entrance-flight-stars" aria-hidden="true"></div>
+      <div class="entrance-copy">
+        <p class="entrance-overline" aria-hidden="true">✦</p>
+        <h1 id="entrance-title" data-i18n="heroTitle">The Museum of Dreams</h1>
+        <p id="entrance-subtitle" data-i18n="heroSubtitle">Somewhere between sleep and reality.</p>
+        <button id="entrance-enter" class="entrance-enter" type="button" data-i18n="enterMuseum">Enter the Museum</button>
+      </div>
+      <p class="entrance-footer-mark" aria-hidden="true"><span data-i18n="heroEyebrow">A museum between worlds</span></p>
+    </section>
+
     <a class="skip-link" href="#collection" data-i18n="skipLink">Skip to the exhibits</a>
 
     <header class="site-header">
@@ -64,7 +176,7 @@
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content">
           <p class="eyebrow hero-eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="heroEyebrow">A museum between worlds</span></p>
-          <h1 id="hero-title" data-i18n="heroTitle">The Museum of Dreams</h1>
+          <h1 id="hero-title" tabindex="-1" data-i18n="heroTitle">The Museum of Dreams</h1>
           <p class="hero-subtitle" data-i18n="heroSubtitle">Somewhere between sleep and reality.</p>
           <a class="primary-link" href="#collection">
             <span data-i18n="exploreExhibits">Explore the Exhibits</span>
@@ -227,6 +339,7 @@
     <footer class="site-footer">
       <a class="footer-mark" href="#home"><span aria-hidden="true">✦</span> <span data-i18n="brand">The Museum of Dreams</span></a>
       <p data-i18n="footerNote">Curated in the quiet hours.</p>
+      <button class="entrance-replay" id="entrance-replay" type="button" data-i18n="replayEntrance">Replay Entrance</button>
       <a class="back-to-top" href="#home" data-i18n="backToTop">Return to the beginning ↑</a>
     </footer>
 

@@ -11,6 +11,7 @@
   --daydream-text: #73516f;
   --daydream-gold: #e9b86b;
   --gold: #e9b86b;
+  --entrance-gold: var(--gold);
   --gold-text: #e9b86b;
   --page: var(--midnight-background);
   --surface: var(--midnight-card);
@@ -49,6 +50,15 @@
   --dialog-glow: rgb(105 80 141 / 22%);
   --error-color: #f2a9ae;
   --focus-ring: #e9b86b;
+  --entrance-sky: radial-gradient(ellipse at 50% 44%, #514164 0%, #21182e 48%, #100d1c 100%);
+  --entrance-stone: #30243c;
+  --entrance-stone-edge: #4a3a53;
+  --entrance-gate-light: #d7c18d;
+  --entrance-gate-dark: #614d6d;
+  --entrance-gate-shadow: #21182b;
+  --entrance-light: #f5d992;
+  --entrance-atmosphere: rgb(196 181 217 / 18%);
+  --entrance-mist: rgb(221 205 232 / 18%);
   --serif: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
   --sans: "DM Sans", "Avenir Next", sans-serif;
 }
@@ -94,6 +104,15 @@
   --dialog-glow: rgb(150 114 156 / 20%);
   --error-color: #9c3e55;
   --focus-ring: #73516f;
+  --entrance-sky: radial-gradient(ellipse at 50% 30%, #eee0eb, #a28ca8 40%, #574263 76%);
+  --entrance-stone: #d6c6d9;
+  --entrance-stone-edge: #ae91a8;
+  --entrance-gate-light: #f5e5c4;
+  --entrance-gate-dark: #938099;
+  --entrance-gate-shadow: #51425f;
+  --entrance-light: #fff3cd;
+  --entrance-atmosphere: rgb(255 247 232 / 36%);
+  --entrance-mist: rgb(255 247 232 / 34%);
 }
 
 * {
@@ -119,6 +138,357 @@ body {
 
 body.language-fading {
   opacity: 0;
+}
+
+html[data-entrance-active="true"] body {
+  overflow: hidden;
+}
+
+html[data-entrance-seen="true"] .museum-entrance {
+  display: none;
+}
+
+.museum-entrance {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(150px, 1fr) auto auto;
+  overflow: hidden auto;
+  outline: none;
+  isolation: isolate;
+  background: var(--entrance-sky);
+  color: var(--hero-title);
+  opacity: 1;
+  transition: opacity 420ms ease;
+}
+
+.museum-entrance[hidden] {
+  display: none;
+}
+
+.museum-entrance.is-moving {
+  overflow: hidden;
+}
+
+.museum-entrance.is-dissolving {
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.entrance-atmosphere,
+.entrance-stage,
+.entrance-light-well,
+.entrance-flight-stars,
+.entrance-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.entrance-atmosphere {
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 50% 68%, var(--entrance-atmosphere), transparent 49%),
+    radial-gradient(circle at 16% 24%, rgb(255 246 216 / 75%) 0 1px, transparent 2px),
+    radial-gradient(circle at 78% 19%, rgb(255 246 216 / 68%) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 43%, rgb(196 181 217 / 68%) 0 1px, transparent 2px),
+    radial-gradient(circle at 25% 52%, rgb(196 181 217 / 58%) 0 1px, transparent 2px),
+    var(--entrance-sky);
+  background-size: auto, 190px 160px, 230px 190px, 170px 180px, 210px 200px, auto;
+  animation: entrance-sky-drift 18s ease-in-out infinite alternate;
+}
+
+.entrance-stage {
+  position: relative;
+  grid-row: 2;
+  z-index: -1;
+}
+
+.entrance-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+
+.entrance-architecture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 22px rgb(6 4 12 / 30%));
+}
+
+.entrance-gate {
+  transform-box: fill-box;
+  backface-visibility: hidden;
+  transition: transform 880ms cubic-bezier(.18,.72,.12,1);
+}
+
+.entrance-gate-left {
+  transform-origin: left center;
+}
+
+.entrance-gate-right {
+  transform-origin: right center;
+}
+
+.museum-entrance.is-moving .entrance-gate-left {
+  transform: perspective(900px) rotateY(88deg);
+}
+
+.museum-entrance.is-moving .entrance-gate-right {
+  transform: perspective(900px) rotateY(-88deg);
+}
+
+.entrance-passage-light {
+  opacity: .48;
+  transform-origin: center;
+  transition: opacity 820ms ease, transform 1500ms cubic-bezier(.15,.8,.2,1);
+}
+
+.museum-entrance.is-moving .entrance-passage-light {
+  opacity: 1;
+  transform: scale(1.7);
+}
+
+.entrance-light-well {
+  z-index: -1;
+  inset: 12% 18% 0;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 48%, var(--entrance-light), transparent 58%);
+  filter: blur(22px);
+  transform: scale(.3);
+}
+
+.museum-entrance.is-moving .entrance-light-well {
+  animation: entrance-well-open 1500ms cubic-bezier(.12,.72,.18,1) both;
+}
+
+.entrance-flight-stars {
+  z-index: 2;
+  overflow: hidden;
+}
+
+.entrance-flight-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--star-size, 3px);
+  height: var(--star-size, 3px);
+  border-radius: 50%;
+  background: var(--entrance-star-color, #fff1c8);
+  box-shadow: 0 0 9px 2px var(--entrance-star-color, #fff1c8);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.2);
+  will-change: transform, opacity;
+}
+
+.museum-entrance.is-rushing .entrance-flight-star {
+  animation: entrance-star-rush 1140ms cubic-bezier(.55,0,.95,.55) var(--star-delay, 0ms) both;
+}
+
+.entrance-mist {
+  z-index: 3;
+  background:
+    linear-gradient(0deg, var(--entrance-mist), transparent 37%),
+    radial-gradient(ellipse at 50% 100%, var(--entrance-mist), transparent 55%);
+  opacity: .72;
+  transition: opacity 450ms ease, transform 650ms ease;
+}
+
+.museum-entrance.is-rushing .entrance-mist {
+  opacity: .26;
+  transform: scale(1.3);
+}
+
+.entrance-controls {
+  justify-self: end;
+  margin: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 6px;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.entrance-theme-toggle {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.entrance-language-switch {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.entrance-copy {
+  text-align: center;
+  padding: 0 12px;
+  background: linear-gradient(transparent, rgb(28 17 46 / 36%));
+}
+
+.entrance-copy, .entrance-controls, .entrance-footer-mark {
+  transition: opacity 220ms ease;
+}
+
+.is-moving :is(.entrance-copy, .entrance-controls, .entrance-footer-mark) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.entrance-overline {
+  margin: 0;
+  color: var(--gold);
+}
+
+.entrance-copy h1 {
+  margin: 0;
+  color: var(--hero-title);
+  font-family: var(--serif);
+  font-size: clamp(32px, min(8vw, 7svh), 78px);
+  font-weight: 500;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+#entrance-subtitle {
+  margin: 1svh 0 2svh;
+  color: var(--hero-copy);
+  font: italic clamp(17px, 2vw, 25px) var(--serif);
+}
+
+.entrance-enter {
+  min-width: 194px;
+  min-height: 50px;
+  padding: .8rem 1.45rem;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--button-surface);
+  color: var(--button-text);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  box-shadow: 0 0 28px rgb(233 184 107 / 24%);
+  transition: background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+
+.entrance-enter:hover {
+  background: var(--gold);
+  color: #171122;
+  box-shadow: 0 0 42px rgb(233 184 107 / 42%);
+}
+
+.entrance-enter:focus-visible,
+.entrance-replay:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.entrance-footer-mark {
+  background: rgb(28 17 46 / 36%);
+  margin: 0;
+  padding: 2svh 0 max(2svh, env(safe-area-inset-bottom));
+  color: var(--hero-coordinate);
+  font-size: 10px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+
+.museum-entrance.is-moving .entrance-camera {
+  animation: entrance-forward 1750ms cubic-bezier(.75,0,.95,.55) both;
+}
+
+.entrance-replay {
+  min-height: 40px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.entrance-replay:hover {
+  border-color: var(--gold-text);
+  color: var(--gold-text);
+}
+
+@media (max-width: 720px) {
+  .entrance-theme-toggle .theme-toggle-label {
+    display: none;
+  }
+
+  .entrance-camera {
+    inset: auto -3% 0;
+    height: min(100%, 73vw);
+  }
+
+  .entrance-stage {
+    max-height: 85vw;
+    align-self: end;
+    height: 100%;
+  }
+}
+
+@media (max-height: 540px) {
+  .entrance-overline, .entrance-footer-mark, #entrance-subtitle {
+    display: none;
+  }
+
+  .entrance-copy h1 {
+    margin: 8px 0;
+    font-size: 26px;
+  }
+
+  .entrance-enter {
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-entrance.is-moving :is(.entrance-camera, .entrance-light-well),
+  .entrance-atmosphere {
+    animation: none;
+  }
+
+  .museum-entrance.is-moving :is(.entrance-gate, .entrance-passage-light) {
+    transform: none;
+  }
+
+  .museum-entrance.is-dissolving {
+    transition-duration: 220ms !important;
+  }
+}
+
+@keyframes entrance-forward {
+  from { transform: scale(1); }
+  to { transform: scale(4.2); }
+}
+
+@keyframes entrance-well-open {
+  0% { opacity: 0; transform: scale(.3); }
+  36% { opacity: .72; transform: scale(.85); }
+  100% { opacity: .94; transform: scale(1.45); }
+}
+
+@keyframes entrance-star-rush {
+  0% { opacity: 0; transform: rotate(var(--star-angle)) scale(.2); }
+  15%, 80% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--star-x), var(--star-y)) rotate(var(--star-angle)) scale(22, 1.2);
+  }
+}
+
+@keyframes entrance-sky-drift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 0 0, 34px 18px, -28px 22px, 22px -19px, -31px 16px, 0 0; }
 }
 
 button,

@@ -36,10 +36,15 @@ const journalEmpty = document.querySelector('#journal-empty');
 const journalStorageKey = 'museum-of-dreams-journal';
 const themeStorageKey = 'museum-of-dreams-theme';
 const languageStorageKey = 'museum-of-dreams-language';
-const themeToggle = document.querySelector('#theme-toggle');
-const themeToggleLabel = document.querySelector('#theme-toggle-label');
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const languageButtons = document.querySelectorAll('[data-language]');
+const themeToggleButtons = document.querySelectorAll('.theme-toggle');
+const museumEntrance = document.querySelector('#museum-entrance');
+const entranceEnterButton = document.querySelector('#entrance-enter');
+const entranceReplayButton = document.querySelector('#entrance-replay');
+const entranceFlightStars = document.querySelector('#entrance-flight-stars');
+const entranceSessionKey = 'museum-of-dreams-entrance-seen';
+let entranceRunning = false;
 
 function readPreference(key, allowedValues, fallback) {
   try {
@@ -81,6 +86,8 @@ const translations = {
     heroEyebrow: 'A museum between worlds',
     heroTitle: 'The Museum of Dreams',
     heroSubtitle: 'Somewhere between sleep and reality.',
+    enterMuseum: 'Enter the Museum',
+    replayEntrance: 'Replay Entrance',
     exploreExhibits: 'Explore the Exhibits',
     exploreAllExhibits: 'Explore all twelve exhibits',
     galleryEyebrow: 'The gallery',
@@ -184,6 +191,8 @@ const translations = {
     heroEyebrow: 'Un museo entre mundos',
     heroTitle: 'El Museo de los Sueños',
     heroSubtitle: 'En algún lugar entre el sueño y la realidad.',
+    enterMuseum: 'Entrar al Museo',
+    replayEntrance: 'Repetir la entrada',
     exploreExhibits: 'Explorar las exposiciones',
     exploreAllExhibits: 'Explorar las doce exposiciones',
     galleryEyebrow: 'La galería',
@@ -330,10 +339,13 @@ function updateThemeControl() {
   const isLight = currentTheme === 'light';
   const actionLabel = isLight ? copy.switchToDark : copy.switchToLight;
 
-  themeToggle.setAttribute('aria-label', actionLabel);
-  themeToggle.title = actionLabel;
-  themeToggle.setAttribute('aria-pressed', String(isLight));
-  themeToggleLabel.textContent = isLight ? copy.themeLight : copy.themeDark;
+  themeToggleButtons.forEach((button) => {
+    button.setAttribute('aria-label', actionLabel);
+    button.title = actionLabel;
+    button.setAttribute('aria-pressed', String(isLight));
+    const label = button.querySelector('.theme-toggle-label');
+    label.textContent = isLight ? copy.themeLight : copy.themeDark;
+  });
 }
 
 function applyTheme(theme, persist = false) {
@@ -495,6 +507,136 @@ async function changeLanguage(language) {
     }, 20);
   }
 }
+
+function setHomepageInert(isInert) {
+  [...document.body.children].forEach((element) => {
+    if (element === museumEntrance) {
+      return;
+    }
+
+    element.inert = isInert;
+  });
+}
+
+function createEntranceFlightStars() {
+  entranceFlightStars.replaceChildren();
+  if (transitionReducedMotion()) {
+    return;
+  }
+
+  const isSmallScreen = window.matchMedia('(max-width: 600px)').matches;
+  const particleCount = isSmallScreen ? 42 : 88;
+  const radius = Math.hypot(window.innerWidth, window.innerHeight) * 0.72;
+
+  for (let index = 0; index < particleCount; index += 1) {
+    const star = document.createElement('span');
+    const angle = index * 2.399963229728653;
+    const travel = radius * (0.62 + (index % 4) * 0.12);
+    star.className = 'entrance-flight-star';
+    star.style.setProperty('--star-x', `${Math.cos(angle) * travel}px`);
+    star.style.setProperty('--star-y', `${Math.sin(angle) * travel}px`);
+    star.style.setProperty('--star-angle', `${angle}rad`);
+    star.style.setProperty('--star-delay', `${(index % 22) * 32}ms`);
+    star.style.setProperty('--star-size', `${2 + (index % 3)}px`);
+    entranceFlightStars.append(star);
+  }
+}
+
+function finishEntrance() {
+  museumEntrance.classList.add('is-dissolving');
+  window.setTimeout(() => {
+    museumEntrance.hidden = true;
+    document.documentElement.dataset.entranceSeen = 'true';
+    delete document.documentElement.dataset.entranceActive;
+    museumEntrance.classList.remove('is-moving', 'is-rushing', 'is-dissolving');
+    entranceFlightStars.replaceChildren();
+    entranceEnterButton.disabled = false;
+    setHomepageInert(false);
+    entranceRunning = false;
+
+    document.querySelector('#hero-title').focus({ preventScroll: true });
+  }, transitionReducedMotion() ? 240 : 430);
+}
+
+function startEntrance() {
+  if (entranceRunning || museumEntrance.hidden) {
+    return;
+  }
+
+  entranceRunning = true;
+  museumEntrance.focus({ preventScroll: true });
+  entranceEnterButton.disabled = true;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const reduceMotion = transitionReducedMotion();
+  createEntranceFlightStars();
+
+  try {
+    sessionStorage.setItem(entranceSessionKey, 'true');
+  } catch {
+  }
+
+  window.setTimeout(() => museumEntrance.classList.add('is-moving'), 20);
+  if (reduceMotion) {
+    window.setTimeout(finishEntrance, 260);
+    return;
+  }
+
+  window.setTimeout(() => museumEntrance.classList.add('is-rushing'), 220);
+  window.setTimeout(finishEntrance, 1760);
+}
+
+function activateEntrance() {
+  if (entranceRunning) {
+    return;
+  }
+
+  museumEntrance.hidden = false;
+  museumEntrance.classList.remove('is-moving', 'is-rushing', 'is-dissolving');
+  document.documentElement.dataset.entranceActive = 'true';
+  delete document.documentElement.dataset.entranceSeen;
+  setHomepageInert(true);
+  entranceEnterButton.disabled = false;
+  entranceEnterButton.focus({ preventScroll: true });
+}
+
+function initializeEntrance() {
+  if (document.documentElement.dataset.entranceSeen === 'true') {
+    museumEntrance.hidden = true;
+    return;
+  }
+
+  activateEntrance();
+}
+
+museumEntrance.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !entranceRunning) {
+    startEntrance();
+  }
+  if (entranceRunning) {
+    event.preventDefault();
+    return;
+  }
+  if (event.key !== 'Tab') {
+    return;
+  }
+
+  const focusableElements = [...museumEntrance.querySelectorAll('button:not([disabled])')];
+  const firstElement = focusableElements[0];
+  const lastElement = focusableElements[focusableElements.length - 1];
+  if (!focusableElements.includes(document.activeElement)) {
+    event.preventDefault();
+    (event.shiftKey ? lastElement : firstElement).focus();
+  } else if (event.shiftKey && document.activeElement === firstElement) {
+    event.preventDefault();
+    lastElement.focus();
+  } else if (!event.shiftKey && document.activeElement === lastElement) {
+    event.preventDefault();
+    firstElement.focus();
+  }
+});
+
+entranceEnterButton.addEventListener('click', () => startEntrance());
+entranceReplayButton.addEventListener('click', activateEntrance);
 
 galleryGrid.querySelectorAll('.exhibit-card').forEach((originalCard) => {
   const symbol = originalCard.dataset.symbol;
@@ -1050,8 +1192,10 @@ interpretationDialog.addEventListener('click', (event) => {
   }
 });
 
-themeToggle.addEventListener('click', () => {
-  applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+themeToggleButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+  });
 });
 
 languageButtons.forEach((button) => {
@@ -1062,3 +1206,4 @@ languageSelect.addEventListener('change', () => changeLanguage(languageSelect.va
 
 applyTheme(currentTheme);
 applyTranslations(currentLanguage);
+initializeEntrance();
